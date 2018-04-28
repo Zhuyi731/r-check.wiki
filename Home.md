@@ -29,6 +29,7 @@ npm install -g r-check
     init-eslint                   generate eslint config file only.  
 
 # r-check 配置文件生成方法  
+
 1. 使用指令 r-check init  
    该指令将会生成3个文件，分别是r.config.js  &&  .eslintrc.js  &&  .eslintignore  
 2. 使用指令 r-check init-eslint  
@@ -39,13 +40,72 @@ npm install -g r-check
   .eslintrc.js:用于配置ESLint插件的语法规范检查规则(组内统一)。此规则同时也将应用于你的IDE（如果你装了ESLint插件的话）  
   .eslintignore:用于配置ESLint应该忽略的文件(比如node_modules)  
 
-# r-check 命令选项  
+
+# r-check **命令选项** 
 r-check指令后可以跟上一些选项来选择关闭某些检查  
 
--S 或者 --close-check 关闭代码规范检查  
-输入此指令后将不会检查代码规范  
+### -S or --close-check 关闭代码规范检查  
+>  输入此指令后将不会检查代码规范    
+>  包括html,css,js代码规范   
+
 e.g:
->  r-check -S  
+>  r-check -S 
+
+或者  
+
+>  r-check --close-check
+
+### -C or--close-css关闭css检查  
+### -H or --close-html关闭html检查  
+### -J or --close-js关闭js检查     
+**注意：**所有的短指令是可以组合起来的  
+但是长指令不可以  
+e.g:
+>  例如 r-check -CHJ
+
+等价于
+
+>  r-check -C -H -J
+
+等价于
+
+>  r-check --close-css --close-html --close-js  
+
+
+### -E or --close-encode **关闭编码检查**  
+编码检查会检查你的文件是否为UTF-8格式(有无BOM均可，但必须是UTF8)。  
+以避免在前后台在编码格式上出现错误，以及在IE8下的显示问题。    
+编码检查虽然是必须的，但是编码检查会进行大量的IO操作，建议检查一次确认没有问题之后手动关闭。  
+e.g:  
+>  r-check -E
+
+### -T or --check-translate **开启翻译检查**  
+因为不一定所有的产品需要翻译检查。  
+当开启翻译检查却没有检查到语言包或者翻译检查的相关配置项时会报错。   
+翻译检查的配置在r.config.js中配置。  
+具体配置项如下:  
+
+    //配置项中有重复的项是为了配置方便，避免出现混淆。请在每个检查下都配置一遍  
+    module.exports = {
+      "jsonAndCode": { //检查源码中每条翻译是否在json中都由对应的词条
+         "jsonPath": "./app/common/lang",     //***必填   json文件的上级目录的上级目录   因为可能有多国语言的情况
+         "codePath": "./app",                 //***必填  代码的路径，如果就是本地  输入./即可
+         "logPath": "./errorLog"              //***选填  错误日志的路径，不填默认为 ./errorLog
+       },
+      "jsonAndExcel": { //检查json文件和excel文件的词条是否一一对应
+         "jsonPath": "./app/common/lang", //***必填   json文件的上级目录的上级目录   因为可能有多国语言的情况
+         "excelPath": "./docs/O3.xlsx",   //***必填   语言包的路径
+         "logPath": "./errorLog",         //***选填   错误日志的路径，不填默认为 ./errorLog
+         "defaultLang": "en",             //***必填   默认的语言，excel文件中以这种语言为基准
+         "langToCheck": ["cn"]            //***必填   需要检查的语言项，必须要能在excel文件中找到
+       },
+      "checkDuplicate": { //检查excel中是否有重复的词条。重复词条会导致翻译的一对多问题
+         "excelPath": "./test/O3.xlsx", //***必填   语言包的路径、
+         "defaultLang": "en",           //***必填   默认的语言，excel文件中以这种语言为基准
+         "logPath": "./errorLog"        //***选填   错误日志的路径，不填默认为 ./errorLo
+       }
+    };
+
 
 
 
