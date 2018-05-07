@@ -3,7 +3,7 @@ Welcome to the r-check wiki!
 npm install -g r-check
 
 # r-check 基本使用  
-使用r-check -v 查看版本号(当前版本@1.1.5)  
+使用r-check -v 查看版本号(当前版本@1.2.0)(规则与下文列出的规则已经有所不同)  
 使用r-check -h 可以查看帮助信息  
 运行r-check 检查目录下编码规范及翻译检查。
 帮助信息显示如下  
