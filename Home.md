@@ -3,7 +3,7 @@ Welcome to the r-check wiki!
 npm install -g r-check
 
 # r-check 基本使用  
-使用r-check -v 查看版本号(当前版本@1.2.0)(规则与下文列出的规则已经有所不同)  
+使用r-check -v 查看版本号(当前版本@1.2.5)(规则与下文列出的规则已经有所不同)  
 使用r-check -h 可以查看帮助信息  
 运行r-check 检查目录下编码规范及翻译检查。
 帮助信息显示如下  
@@ -34,6 +34,7 @@ npm install -g r-check
    该指令将会生成3个文件，分别是r.config.js  &&  .eslintrc.js  &&  .eslintignore  
 2. 使用指令 r-check init-eslint  
    该指令会生成两个文件，分别是.eslintrc.js  &&  .eslintignore  
+3. 如果这三个文件已经存在于当前目录，r-check init不会重新生成配置文件。如果你需要更新这些文件的话，请使用r-check init --force来强制生成。
 
 这三个文件的作用  
   r.config.js:用于配置翻译检查的参数以及html、css语法规范的检查配置。  
@@ -43,6 +44,13 @@ npm install -g r-check
 
 # r-check **命令选项** 
 r-check指令后可以跟上一些选项来选择关闭某些检查  
+
+### -M or --multifile  配置输出日志的格式  
+>  输出的错误日志默认是单个文件的形式，保存在各自的文件夹下。
+>  如果你偏好每个错误日志对应其错误的文件，请使用-M参数
+
+e.g:
+>  r-check -M
 
 ### -S or --close-check 关闭代码规范检查  
 >  输入此指令后将不会检查代码规范    
