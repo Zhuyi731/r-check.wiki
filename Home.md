@@ -79,7 +79,6 @@ npm install -g r-check
 	
 	Options:  
 	
-		-P, --path [configfile path]  The path of your config file which should follow with the -P or --path option.
 		-S, --close-check             Close source code check.
 		-C, --close-css               Close css check.
 		-H, --close-html              Close html check.
@@ -98,7 +97,7 @@ npm install -g r-check
 	r-check run -QHCE //这样配置的话，就会关闭html检查css检查编码检查，从而只检查js
 
 下面有更加详细的介绍
-# r-check **&lt;options&gt;** 
+# r-check  run **&lt;options&gt;** 
 r-check指令后可以跟上一些选项来选择关闭某些检查  
 
 ### -M or --multifile  配置输出日志的格式  
@@ -113,11 +112,11 @@ e.g:
 >  包括html,css,js代码规范   
 
 e.g:
->  r-check -QS 
+>  r-check  run -QS 
 
 或者  
 
->  r-check --close-check
+>  r-check  run --close-check
 
 ### -C or--close-css关闭css检查  
 ### -H or --close-html关闭html检查  
@@ -125,15 +124,15 @@ e.g:
 **注意：**所有的短指令是可以组合起来的  
 但是长指令不可以  
 e.g:
->  例如 r-check -QCHJ
+>  例如 r-check  run -QCHJ
 
 等价于
 
->  r-check -Q -C -H -J
+>  r-check  run -Q -C -H -J
 
 等价于
 
->  r-check -Q --close-css --close-html --close-js  
+>  r-check  run -Q --close-css --close-html --close-js  
 
 
 ### -E or --close-encode **关闭编码检查**  
@@ -141,7 +140,7 @@ e.g:
 以避免在前后台在编码格式上出现错误，以及在IE8下的显示问题。    
 编码检查虽然是必须的，但是编码检查会进行大量的IO操作，建议检查一次确认没有问题之后手动关闭。  
 e.g:  
->  r-check -E
+>  r-check run -E
 
 ### -T or --check-translate **开启翻译检查**  
 因为不一定所有的产品需要翻译检查。  
@@ -152,21 +151,16 @@ e.g:
     //配置项中有重复的项是为了配置方便，避免出现混淆。请在每个检查下都配置一遍  
     module.exports = {
       "jsonAndCode": { //检查源码中每条翻译是否在json中都由对应的词条
-         "jsonPath": "./app/common/lang",     //***必填   json文件的上级目录的上级目录   因为可能有多国语言的情况
-         "codePath": "./app",                 //***必填  代码的路径，如果就是本地  输入./即可
-         "logPath": "./errorLog"              //***选填  错误日志的路径，不填默认为 ./errorLog
+         "jsonPath": "./app/common/lang"     //***必填   json文件的上级目录的上级目录   因为可能有多国语言的情况
        },
       "jsonAndExcel": { //检查json文件和excel文件的词条是否一一对应
          "jsonPath": "./app/common/lang", //***必填   json文件的上级目录的上级目录   因为可能有多国语言的情况
          "excelPath": "./docs/O3.xlsx",   //***必填   语言包的路径
-         "logPath": "./errorLog",         //***选填   错误日志的路径，不填默认为 ./errorLog
-         "defaultLang": "en",             //***必填   默认的语言，excel文件中以这种语言为基准
-         "langToCheck": ["cn"]            //***必填   需要检查的语言项，必须要能在excel文件中找到
+         "defaultLang": "en"            //***必填   默认的语言，excel文件中以这种语言为基准
        },
       "checkDuplicate": { //检查excel中是否有重复的词条。重复词条会导致翻译的一对多问题
          "excelPath": "./test/O3.xlsx", //***必填   语言包的路径、
-         "defaultLang": "en",           //***必填   默认的语言，excel文件中以这种语言为基准
-         "logPath": "./errorLog"        //***选填   错误日志的路径，不填默认为 ./errorLo
+         "defaultLang": "en"           //***必填   默认的语言，excel文件中以这种语言为基准
        }
     };
 
